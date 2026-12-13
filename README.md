@@ -62,6 +62,43 @@ Add waypoints in the integration options to force the route through specific loc
 
 Multiple waypoints are supported. The route will pass through all specified waypoints in order.
 
+## API usage and cost
+
+Each sensor (one origin/destination pair) makes one Routes API request per update. Updates run every 10 minutes, so one sensor makes 6 requests per hour, 144 per day, about 4,400 per month. The count scales linearly with the number of sensors; there is no batching across sensors. Single extra requests come from entry creation or reconfiguration (validation), each Home Assistant start or entry reload, and each `get_travel_times` or `get_transit_times` call.
+
+Driving requests set `TRAFFIC_AWARE_OPTIMAL` and bill as Compute Routes Pro (5,000 free per month, then $10 per 1,000). Walking, bicycling and transit requests bill as Compute Routes Essentials (10,000 free per month, then $5 per 1,000). Requests with 11 or more intermediate waypoints also bill as Pro. See [Google's pricing page](https://developers.google.com/maps/billing-and-pricing/pricing) for current numbers.
+
+## On-demand updates (manual mode)
+
+Each sensor polls Google every 10 minutes by default (one Routes API request
+per poll). If you only need travel times at certain times of the day, set
+**Options -> Update mode** on the config entry to **Manual**: the sensor stops
+polling and updates only when asked, with one API request per update.
+
+Trigger an update from an automation with `homeassistant.update_entity`:
+
+```yaml
+automation:
+  - triggers:
+      - trigger: time
+        at: "07:30:00"
+    actions:
+      - action: homeassistant.update_entity
+        target:
+          entity_id: sensor.my_travel_time
+```
+
+Notes:
+
+- In manual mode the sensor still runs one update when Home Assistant starts,
+  so it always has a state; everything after that is on demand.
+- Each `update_entity` call costs one Routes API request (see the cost table
+  above), so keep the automation schedule as sparse as your use case allows.
+- Home Assistant also offers a per-entry **Disable polling** preference
+  (integration page, three-dot menu) that stops polling without opening the
+  options; the explicit Manual mode above does the same and stays visible in
+  the entry configuration.
+
 ## Services
 
 ### `get_travel_times`

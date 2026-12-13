@@ -42,6 +42,7 @@ from .const import (
     CONF_TRANSIT_MODE,
     CONF_TRANSIT_ROUTING_PREFERENCE,
     CONF_UNITS,
+    CONF_UPDATE_MODE,
     DEFAULT_NAME,
     DOMAIN,
     TRAVEL_MODES_TO_GOOGLE_SDK_ENUM,
@@ -118,6 +119,12 @@ class GoogleTravelTimeSensor(SensorEntity):
         )
 
         self._config_entry = config_entry
+        # Manual mode: no polling; updates via homeassistant.update_entity
+        # (plus the one initial update at startup).
+        # Fail open: anything but an explicit "manual" keeps polling.
+        self._attr_should_poll = (
+            config_entry.options.get(CONF_UPDATE_MODE) != UPDATE_MODE_MANUAL
+        )
         self._route: Route | None = None
         self._client = client
         self._origin = origin

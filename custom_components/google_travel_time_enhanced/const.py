@@ -16,6 +16,7 @@ CONF_OPTIONS = "options"
 CONF_ORIGIN = "origin"
 CONF_AVOID = "avoid"
 CONF_UNITS = "units"
+CONF_UPDATE_MODE = "update_mode"
 CONF_ARRIVAL_TIME = "arrival_time"
 CONF_DEPARTURE_TIME = "departure_time"
 CONF_TRAFFIC_MODEL = "traffic_model"
@@ -121,3 +122,7 @@ UNITS_TO_GOOGLE_SDK_ENUM = {
     UNITS_METRIC: Units.METRIC,
     UNITS_IMPERIAL: Units.IMPERIAL,
 }
+
+UPDATE_MODE_AUTO = "auto"
+UPDATE_MODE_MANUAL = "manual"
+UPDATE_MODES = [UPDATE_MODE_AUTO, UPDATE_MODE_MANUAL]

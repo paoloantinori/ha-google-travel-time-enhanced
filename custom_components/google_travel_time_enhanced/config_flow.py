@@ -10,7 +10,7 @@ from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
-    OptionsFlow,
+    OptionsFlowWithReload,
 )
 from homeassistant.const import CONF_API_KEY, CONF_LANGUAGE, CONF_MODE, CONF_NAME
 from homeassistant.core import HomeAssistant, callback
@@ -39,12 +39,14 @@ from .const import (
     CONF_TRANSIT_MODE,
     CONF_TRANSIT_ROUTING_PREFERENCE,
     CONF_UNITS,
+    CONF_UPDATE_MODE,
     DEFAULT_NAME,
     DEPARTURE_TIME,
     DOMAIN,
     TRAVEL_MODES,
     UNITS_IMPERIAL,
     UNITS_METRIC,
+    UPDATE_MODE_AUTO,
 )
 from .helpers import (
     InvalidApiKeyException,
@@ -60,6 +62,7 @@ from .schemas import (
     TRANSIT_MODE_SELECTOR,
     TRANSIT_ROUTING_PREFERENCE_SELECTOR,
     UNITS_SELECTOR,
+    UPDATE_MODE_SELECTOR,
 )
 
 RECONFIGURE_SCHEMA = vol.Schema(
@@ -79,6 +82,7 @@ CONFIG_SCHEMA = RECONFIGURE_SCHEMA.extend(
 OPTIONS_SCHEMA = vol.Schema(
     {
         vol.Optional(CONF_LANGUAGE): LANGUAGE_SELECTOR,
+        vol.Optional(CONF_UPDATE_MODE, default=UPDATE_MODE_AUTO): UPDATE_MODE_SELECTOR,
         vol.Optional(CONF_AVOID): AVOID_SELECTOR,
         vol.Optional(CONF_TRAFFIC_MODEL): TRAFFIC_MODEL_SELECTOR,
         vol.Optional(CONF_TRANSIT_MODE): TRANSIT_MODE_SELECTOR,
@@ -113,7 +117,7 @@ def default_options(hass: HomeAssistant) -> dict[str, str]:
     }
 
 
-class GoogleOptionsFlow(OptionsFlow):
+class GoogleOptionsFlow(OptionsFlowWithReload):
     """Handle an options flow for Google Travel Time Enhanced."""
 
     async def async_step_init(self, user_input=None) -> ConfigFlowResult:

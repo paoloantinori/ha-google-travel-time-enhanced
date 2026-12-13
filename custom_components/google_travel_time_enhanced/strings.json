@@ -57,7 +57,8 @@
           "traffic_model": "Traffic model",
           "transit_mode": "Transit mode",
           "transit_routing_preference": "Transit routing preference",
-          "units": "Units"
+          "units": "Units",
+          "update_mode": "Update mode"
         },
         "description": "You can optionally specify either a departure time or arrival time in the form of a 24 hour time string like `08:00:00`"
       }
@@ -113,6 +114,13 @@
       "options": {
         "imperial": "Imperial system",
         "metric": "Metric system"
+      }
+    },
+    "update_mode": {
+      "name": "Update mode",
+      "options": {
+        "auto": "Automatic",
+        "manual": "Manual (on demand only)"
       }
     }
   },

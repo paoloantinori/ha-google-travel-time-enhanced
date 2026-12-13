@@ -27,6 +27,7 @@ from .const import (
     CONF_TRANSIT_MODE,
     CONF_TRANSIT_ROUTING_PREFERENCE,
     CONF_UNITS,
+    CONF_UPDATE_MODE,
     DOMAIN,
     TIME_TYPES,
     TRAFFIC_MODELS,
@@ -35,6 +36,16 @@ from .const import (
     TRAVEL_MODES_WITHOUT_TRANSIT,
     UNITS,
     UNITS_METRIC,
+    UPDATE_MODES,
+)
+
+UPDATE_MODE_SELECTOR = SelectSelector(
+    SelectSelectorConfig(
+        options=UPDATE_MODES,
+        sort=True,
+        mode=SelectSelectorMode.DROPDOWN,
+        translation_key=CONF_UPDATE_MODE,
+    )
 )
 
 LANGUAGE_SELECTOR = SelectSelector(
