@@ -44,6 +44,7 @@ from .const import (
     CONF_UNITS,
     CONF_UPDATE_MODE,
     DEFAULT_NAME,
+    UPDATE_MODE_MANUAL,
     DOMAIN,
     TRAVEL_MODES_TO_GOOGLE_SDK_ENUM,
 )

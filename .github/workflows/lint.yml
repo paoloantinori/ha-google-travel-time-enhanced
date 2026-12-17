@@ -1,0 +1,18 @@
+name: lint
+on:
+  push:
+  pull_request:
+jobs:
+  pyflakes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # TASK-197-class guard (17/12): v0.2.0 shipped aa774a6 with an
+      # undefined name (UPDATE_MODE_MANUAL) that killed the sensor platform
+      # at first boot. pyflakes F821 catches exactly this; the release that
+      # broke every install would have failed here.
+      - run: pip install pyflakes
+      - run: python -m pyflakes custom_components/google_travel_time_enhanced/*.py
